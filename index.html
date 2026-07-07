@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Valorant Island</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial;
+}
+
+body{
+margin:0;
+background:#050507;
+color:white;
+padding:20px;
+}
+
+/* FAUSSE DYNAMIC ISLAND */
+
+.island{
+
+position:relative;
+margin:auto;
+width:210px;
+height:45px;
+
+background:#000;
+border-radius:30px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+box-shadow:
+0 0 25px rgba(255,70,85,.25);
+
+transition:.35s ease;
+
+cursor:pointer;
+
+overflow:hidden;
+
+}
+
+
+.island.open{
+
+height:150px;
+width:320px;
+
+}
+
+
+.island-content{
+
+text-align:center;
+
+}
+
+
+.score{
+
+font-size:18px;
+font-weight:700;
+
+}
+
+
+.live{
+
+font-size:12px;
+color:#ff4655;
+margin-top:5px;
+
+}
+
+
+.details{
+
+opacity:0;
+height:0;
+
+transition:.3s;
+
+}
+
+
+.island.open .details{
+
+opacity:1;
+height:auto;
+margin-top:20px;
+
+}
+
+
+/* HEADER */
+
+.header{
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+margin-top:35px;
+
+}
+
+
+.logo{
+
+font-size:25px;
+font-weight:900;
+
+}
+
+
+.logo span{
+
+color:#ff4655;
+
+}
+
+
+/* MATCH CARDS */
+
+
+.section-title{
+
+margin-top:35px;
+font-size:14px;
+color:#999;
+
+}
+
+
+.card{
+
+background:#111116;
+
+border-radius:22px;
+
+padding:20px;
+
+margin-top:15px;
+
+border:1px solid #202027;
+
+}
+
+
+.live-tag{
+
+background:#ff4655;
+padding:4px 10px;
+
+border-radius:20px;
+
+font-size:11px;
+
+}
+
+
+.teams{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+margin-top:20px;
+
+}
+
+
+.team{
+
+text-align:center;
+
+font-weight:600;
+
+}
+
+
+.team img{
+
+width:45px;
+height:45px;
+
+object-fit:contain;
+
+display:block;
+
+margin:auto;
+margin-bottom:8px;
+
+}
+
+
+.score-big{
+
+font-size:28px;
+font-weight:800;
+
+}
+
+
+.map{
+
+text-align:center;
+color:#999;
+
+margin-top:10px;
+
+}
+
+
+/* NAVIGATION */
+
+
+.nav{
+
+position:fixed;
+
+bottom:20px;
+left:20px;
+right:20px;
+
+
+background:#111116;
+
+border-radius:25px;
+
+display:flex;
+justify-content:space-around;
+
+padding:15px;
+
+
+border:1px solid #222;
+
+}
+
+
+.nav div{
+
+color:#888;
+font-size:13px;
+text-align:center;
+
+}
+
+
+.nav .active{
+
+color:#ff4655;
+
+}
+
+
+</style>
+
+
+</head>
+
+<body>
+
+
+<div class="island" onclick="openIsland()" id="island">
+
+<div class="island-content">
+
+<div class="score">
+FNC 8 - 6 SEN
+</div>
+
+
+<div class="live">
+● LIVE • HAVEN
+</div>
+
+
+<div class="details">
+
+Match en cours<br>
+
+Round 15<br>
+
+BO3
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<div class="header">
+
+<div class="logo">
+VALORANT <span>ISLAND</span>
+</div>
+
+</div>
+
+
+<div class="section-title">
+MATCHS EN DIRECT
+</div>
+
+
+<div class="card">
+
+
+<span class="live-tag">
+LIVE
+</span>
+
+
+<div class="teams">
+
+
+<div class="team">
+
+<img src="https://upload.wikimedia.org/wikipedia/fr/thumb/7/7d/Fnatic_logo.svg/512px-Fnatic_logo.svg.png">
+
+Fnatic
+
+</div>
+
+
+<div class="score-big">
+
+8 - 6
+
+</div>
+
+
+
+<div class="team">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Sentinels_logo.svg/512px-Sentinels_logo.svg.png">
+
+Sentinels
+
+</div>
+
+
+
+</div>
+
+
+<div class="map">
+
+Haven • Map 2
+
+</div>
+
+
+</div>
+
+
+<div class="card">
+
+
+<div class="teams">
+
+
+<div class="team">
+
+🛡️
+
+<br>
+
+Team Heretics
+
+</div>
+
+
+<div class="score-big">
+
+11 - 10
+
+</div>
+
+
+<div class="team">
+
+G2
+
+</div>
+
+
+</div>
+
+
+<div class="map">
+
+Ascent • Map 3
+
+</div>
+
+
+</div>
+
+
+
+<div class="nav">
+
+
+<div class="active">
+
+⌂<br>
+Accueil
+
+</div>
+
+
+<div>
+
+☆<br>
+Favoris
+
+</div>
+
+
+<div>
+
+🏆<br>
+Résultats
+
+</div>
+
+
+</div>
+
+
+<script>
+
+function openIsland(){
+
+document
+.getElementById("island")
+.classList.toggle("open");
+
+}
+
+</script>
+
+
+</body>
+</html>
