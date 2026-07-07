@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Valorant Island</title>
-
-<link rel="manifest" href="manifest.json">
+<title>Valorant Island V2</title>
 
 <style>
 
@@ -17,154 +16,175 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial;
 }
 
 body{
+
 margin:0;
-background:#050507;
+background:#050505;
 color:white;
-padding:20px;
+height:100vh;
+overflow-x:hidden;
+
 }
 
-/* FAUSSE DYNAMIC ISLAND */
+
+/* FAKE DYNAMIC ISLAND */
 
 .island{
 
 position:relative;
-margin:auto;
-width:210px;
-height:45px;
+
+margin:15px auto;
+
+width:125px;
+height:38px;
 
 background:#000;
+
 border-radius:30px;
 
 display:flex;
 align-items:center;
 justify-content:center;
 
+transition:.5s cubic-bezier(.4,0,.2,1);
+
 box-shadow:
-0 0 25px rgba(255,70,85,.25);
-
-transition:.35s ease;
-
-cursor:pointer;
+0 0 20px rgba(255,70,85,.4);
 
 overflow:hidden;
 
 }
 
 
-.island.open{
+.island.active{
 
-height:150px;
-width:320px;
+width:330px;
+height:160px;
 
 }
 
 
-.island-content{
+
+.camera{
+
+position:absolute;
+
+right:15px;
+
+width:12px;
+height:12px;
+
+background:#111;
+
+border-radius:50%;
+
+}
+
+
+.content{
 
 text-align:center;
 
-}
-
-
-.score{
-
-font-size:18px;
 font-weight:700;
 
 }
 
 
+
+.score{
+
+font-size:20px;
+
+}
+
+
+
 .live{
 
-font-size:12px;
 color:#ff4655;
-margin-top:5px;
+
+font-size:12px;
+
+margin-top:8px;
 
 }
 
 
-.details{
+.extra{
 
 opacity:0;
+
 height:0;
 
-transition:.3s;
+transition:.4s;
+
+font-size:14px;
 
 }
 
 
-.island.open .details{
+
+.island.active .extra{
 
 opacity:1;
+
 height:auto;
-margin-top:20px;
+
+margin-top:15px;
 
 }
 
 
-/* HEADER */
+
+/* APP */
 
 .header{
 
-display:flex;
-align-items:center;
-justify-content:space-between;
-
-margin-top:35px;
+padding:25px;
 
 }
 
 
-.logo{
+.title{
 
-font-size:25px;
+font-size:28px;
 font-weight:900;
 
 }
 
 
-.logo span{
+.title span{
 
 color:#ff4655;
 
 }
 
 
-/* MATCH CARDS */
-
-
-.section-title{
-
-margin-top:35px;
-font-size:14px;
-color:#999;
-
-}
-
 
 .card{
 
+margin:20px;
+
 background:#111116;
 
-border-radius:22px;
+border-radius:25px;
 
-padding:20px;
+padding:22px;
 
-margin-top:15px;
-
-border:1px solid #202027;
+border:1px solid #222;
 
 }
 
 
-.live-tag{
+
+.badge{
 
 background:#ff4655;
-padding:4px 10px;
+
+padding:5px 12px;
 
 border-radius:20px;
 
-font-size:11px;
+font-size:12px;
 
 }
 
@@ -172,10 +192,12 @@ font-size:11px;
 .teams{
 
 display:flex;
+
 justify-content:space-between;
+
 align-items:center;
 
-margin-top:20px;
+margin-top:25px;
 
 }
 
@@ -184,112 +206,111 @@ margin-top:20px;
 
 text-align:center;
 
-font-weight:600;
+font-weight:bold;
 
 }
 
 
-.team img{
+.logo{
 
-width:45px;
-height:45px;
+width:55px;
+height:55px;
 
-object-fit:contain;
+border-radius:50%;
 
-display:block;
+background:#222;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
 
 margin:auto;
-margin-bottom:8px;
+
+font-size:25px;
 
 }
 
 
-.score-big{
 
-font-size:28px;
-font-weight:800;
+.bigscore{
+
+font-size:35px;
+
+font-weight:900;
 
 }
+
 
 
 .map{
 
 text-align:center;
-color:#999;
-
-margin-top:10px;
-
-}
-
-
-/* NAVIGATION */
-
-
-.nav{
-
-position:fixed;
-
-bottom:20px;
-left:20px;
-right:20px;
-
-
-background:#111116;
-
-border-radius:25px;
-
-display:flex;
-justify-content:space-around;
-
-padding:15px;
-
-
-border:1px solid #222;
-
-}
-
-
-.nav div{
 
 color:#888;
-font-size:13px;
-text-align:center;
+
+margin-top:15px;
 
 }
 
 
-.nav .active{
+/* BUTTON */
 
-color:#ff4655;
+button{
+
+margin:20px;
+
+width:calc(100% - 40px);
+
+padding:16px;
+
+border:none;
+
+border-radius:20px;
+
+background:#ff4655;
+
+color:white;
+
+font-size:17px;
+
+font-weight:bold;
 
 }
 
 
 </style>
 
-
 </head>
+
 
 <body>
 
 
-<div class="island" onclick="openIsland()" id="island">
+<div class="island" id="island" onclick="toggleIsland()">
 
-<div class="island-content">
 
-<div class="score">
-FNC 8 - 6 SEN
+<div class="content">
+
+
+<div class="score" id="score">
+
+FNC 8-6 SEN
+
 </div>
 
 
 <div class="live">
-● LIVE • HAVEN
+
+● LIVE
+
 </div>
 
 
-<div class="details">
+<div class="extra">
 
-Match en cours<br>
+HAVEN<br>
 
 Round 15<br>
 
@@ -300,30 +321,37 @@ BO3
 
 </div>
 
+
+<div class="camera"></div>
+
+
 </div>
 
 
 
 <div class="header">
 
-<div class="logo">
+
+<div class="title">
+
 VALORANT <span>ISLAND</span>
-</div>
 
 </div>
 
 
-<div class="section-title">
-MATCHS EN DIRECT
 </div>
+
 
 
 <div class="card">
 
 
-<span class="live-tag">
-LIVE
+<span class="badge">
+
+MATCH EN DIRECT
+
 </span>
+
 
 
 <div class="teams">
@@ -331,14 +359,19 @@ LIVE
 
 <div class="team">
 
-<img src="https://upload.wikimedia.org/wikipedia/fr/thumb/7/7d/Fnatic_logo.svg/512px-Fnatic_logo.svg.png">
+<div class="logo">
+
+F
+
+</div>
 
 Fnatic
 
 </div>
 
 
-<div class="score-big">
+
+<div class="bigscore">
 
 8 - 6
 
@@ -348,20 +381,24 @@ Fnatic
 
 <div class="team">
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Sentinels_logo.svg/512px-Sentinels_logo.svg.png">
+<div class="logo">
+
+S
+
+</div>
 
 Sentinels
 
 </div>
 
 
-
 </div>
+
 
 
 <div class="map">
 
-Haven • Map 2
+HAVEN • MAP 2
 
 </div>
 
@@ -369,93 +406,64 @@ Haven • Map 2
 </div>
 
 
-<div class="card">
+<button onclick="startLive()">
 
+▶ Activer le mode Live
 
-<div class="teams">
+</button>
 
-
-<div class="team">
-
-🛡️
-
-<br>
-
-Team Heretics
-
-</div>
-
-
-<div class="score-big">
-
-11 - 10
-
-</div>
-
-
-<div class="team">
-
-G2
-
-</div>
-
-
-</div>
-
-
-<div class="map">
-
-Ascent • Map 3
-
-</div>
-
-
-</div>
-
-
-
-<div class="nav">
-
-
-<div class="active">
-
-⌂<br>
-Accueil
-
-</div>
-
-
-<div>
-
-☆<br>
-Favoris
-
-</div>
-
-
-<div>
-
-🏆<br>
-Résultats
-
-</div>
-
-
-</div>
 
 
 <script>
 
-function openIsland(){
+
+let open=false;
+
+
+function toggleIsland(){
+
+open=!open;
 
 document
 .getElementById("island")
-.classList.toggle("open");
+.classList.toggle(
+"active",
+open
+);
 
 }
+
+
+
+let score1=8;
+
+
+function startLive(){
+
+
+setInterval(()=>{
+
+
+score1++;
+
+
+document
+.getElementById("score")
+.innerHTML=
+
+"FNC "+score1+"-6 SEN";
+
+
+},8000);
+
+
+}
+
+
 
 </script>
 
 
 </body>
+
 </html>
